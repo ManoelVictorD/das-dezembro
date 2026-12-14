@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais da empresa — NUNCA entram no repo (recebíveis e clientes
+# vivem só na máquina da empresa; é dado financeiro).
+das-dezembro-estado.json
+das-dezembro-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
