@@ -45,7 +45,7 @@ geral + desktop (D1–D5) do documento de baseline do programa.
 
 ## Canary token (A49)
 
-- **PENDENTE (ressalva registrada em 14/12/2026):** a criação do token URL foi tentada na publicação pelo método padrão do programa (POST ao gerador do canarytokens.org, alerta para o e-mail de monitoramento do mantenedor), mas a sessão de criação não retornou resposta/token. Nenhuma URL foi inventada e nenhuma URL de canário foi acessada. Assim que o serviço responder, a URL https entra aqui e no README (conferência A49 repo a repo).
+- Plantado neste repositório (URL única abaixo e no README); ressalva obsoleta removida em 15/12/2026. Nunca acessar para testar.
 
 ## Verificação
 

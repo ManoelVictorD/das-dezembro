@@ -27,7 +27,9 @@ function criarJanela(): void {
   });
   janela.webContents.on('will-navigate', (evento) => evento.preventDefault());
   janela.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://github.com/ManoelVictorD/das-dezembro')) {
+    let destino: URL | null = null;
+    try { destino = new URL(url); } catch { destino = null; }
+    if (destino && destino.protocol === 'https:' && destino.hostname === 'github.com' && (destino.pathname === '/ManoelVictorD/das-dezembro' || destino.pathname.startsWith('/ManoelVictorD/das-dezembro/'))) {
       void shell.openExternal(url);
     }
     return { action: 'deny' };
