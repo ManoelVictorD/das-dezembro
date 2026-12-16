@@ -35,6 +35,11 @@ describe('caso de teste publicado (análise 12/12/2026)', () => {
     expect(r.faltaReservarCentavos).toBe(1195200);
     expect(r.reservaPorDiaCentavos).toBe(Math.ceil(1195200 / 20));
   });
+  it('reserva por dia arredonda para cima quando a falta não divide exato (mutação onda 10)', () => {
+    const r = calcular({ ...estadoDemo(), reservaAtualCentavos: 600001 });
+    expect(r.faltaReservarCentavos).toBe(1195199);
+    expect(r.reservaPorDiaCentavos).toBe(59760);
+  });
   it('acerto do exemplo separa vencido de a vencer', () => {
     const r = calcular(estadoDemo());
     expect(r.acertoVencidoCentavos).toBe(6000000);
