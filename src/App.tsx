@@ -34,6 +34,7 @@ function textoMoeda(centavos: number): string {
 }
 
 export default function App() {
+  useEffect(() => { document.getElementById('carregando-inicial')?.remove(); }, []);
   const [estado, setEstado] = useState<Estado>(() => estadoDemo());
   const [carregado, setCarregado] = useState(false);
   const [aviso, setAviso] = useState('');
@@ -239,6 +240,7 @@ export default function App() {
         </p>
         <details>
           <summary>Tabela do {anexoAtual.nome} (editável — ajuste fica salvo neste aparelho)</summary>
+          <div className="tabela-rolagem" tabIndex={0} aria-label="Tabela do anexo (rolável)">
           <table className="tabela">
             <thead><tr><th>Faixa</th><th>RBT12 até</th><th>Alíquota nominal (%)</th><th>Parcela a deduzir (R$)</th></tr></thead>
             <tbody>
@@ -262,6 +264,7 @@ export default function App() {
               Restaurar tabelas originais
             </button>
           )}
+          </div>
         </details>
       </section>
 
@@ -320,6 +323,7 @@ export default function App() {
         {estado.recebiveis.length === 0 ? (
           <p className="nota">Nenhum recebível ainda. Adicione acima ou importe o CSV do seu sistema/contador.</p>
         ) : (
+          <div className="tabela-rolagem" tabIndex={0} aria-label="Recebíveis (tabela rolável)">
           <table className="tabela">
             <thead><tr><th>Cliente</th><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Situação</th><th>Ações</th></tr></thead>
             <tbody>
@@ -342,6 +346,7 @@ export default function App() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
 
