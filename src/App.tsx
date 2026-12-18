@@ -6,6 +6,7 @@ import {
   tabelaComAjustes, type AnexoId, type Estado,
 } from './lib/core';
 import { FONTE_TABELAS, VERSAO_TABELAS } from './lib/anexos';
+import { cifrarTexto, decifrarTexto, ehCifrado } from './lib/cofre';
 import { estadoDemo, estadoVazio } from './lib/demo';
 import { estadoSchema, importarJSON } from './lib/validate';
 
@@ -65,7 +66,8 @@ export default function App() {
           else if (vivo) sincronizarCampos(estadoDemo());
         } else {
           const bruto = localStorage.getItem(CHAVE_LOCAL);
-          const parsed = bruto ? importarJSON(bruto) : null;
+          const claro = bruto && ehCifrado(bruto) ? await decifrarTexto(bruto, 'cofre-das-dezembro') : bruto;
+          const parsed = claro ? importarJSON(claro) : null;
           if (vivo && parsed) { setEstado(parsed); sincronizarCampos(parsed); }
           else if (vivo) sincronizarCampos(estadoDemo());
         }
@@ -82,7 +84,9 @@ export default function App() {
     if (!carregado) return;
     if (window.dasDezembro) void window.dasDezembro.salvarEstado(estado);
     else {
-      try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); } catch { /* armazenamento cheio: segue sem salvar */ }
+      void cifrarTexto(JSON.stringify(estado), 'cofre-das-dezembro').then((cifrado) => {
+        try { localStorage.setItem(CHAVE_LOCAL, cifrado); } catch { /* armazenamento cheio: segue sem salvar */ }
+      });
     }
   }, [estado, carregado]);
 
