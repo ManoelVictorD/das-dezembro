@@ -40,7 +40,7 @@ export async function cifrarComChave(chave: CryptoKey, texto: string): Promise<s
 export async function decifrarComChave(chave: CryptoKey, bruto: string): Promise<string> {
   const o = JSON.parse(bruto);
   const claro = await crypto.subtle.decrypt(
-    { name: 'AES-GCM', iv: deB64(o.iv) as BufferSource }, chave, deB64(o.ct));
+    { name: 'AES-GCM', iv: deB64(o.iv) as BufferSource }, chave, deB64(o.ct) as BufferSource);
   return dec.decode(claro);
 }
 
