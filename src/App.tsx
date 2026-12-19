@@ -141,7 +141,7 @@ export default function App() {
   }
 
   return (
-    <main className="pagina">
+    <main id="conteudo" tabIndex={-1} className="pagina">
       <header className="topo">
         <div className="marca" aria-hidden="true">31</div>
         <div>
