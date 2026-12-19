@@ -10,6 +10,10 @@ pelo aplicativo; dado financeiro da empresa nunca sai da máquina.
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/das-dezembro/
 (exemplo publicado rotulado, fica só no seu navegador)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 ME/EPP optante pelo **regime de caixa** no Simples Nacional só pagava DAS
