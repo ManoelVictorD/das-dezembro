@@ -12,7 +12,7 @@
 // Atualizar baseline só com revisão visual dos screenshots gerados.
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { closeSync, constants, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,6 +57,18 @@ function findChrome() {
 }
 
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".woff": "font/woff", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".csv": "text/csv", ".txt": "text/plain" };
+// Leitura sem race (alerta CodeQL 8, 19/12/2026): nenhuma checagem por
+// caminho antes do uso. Abre uma vez com O_NOFOLLOW, confere o tipo no
+// descritor com fstatSync e le do descritor. Symlink trocado na janela
+// nao e seguido; ausencia ou troca vira null e o chamador decide.
+function lerArquivoFd(arquivo) {
+  let fd;
+  try {
+    fd = openSync(arquivo, constants.O_RDONLY | constants.O_NOFOLLOW);
+    return fstatSync(fd).isFile() ? readFileSync(fd) : null;
+  } catch { return null; }
+  finally { if (fd !== undefined) closeSync(fd); }
+}
 let servidor = null;
 let url = opt("--url", null);
 if (!url) {
@@ -69,26 +81,22 @@ if (!url) {
     if (caminho === "/") caminho = "/" + entry;
     const rel = normalize(caminho.slice(1));
     let arquivo = join(dir, rel);
-    // Build com base absoluta: tenta também sem o primeiro segmento.
-    if (!existsSync(arquivo) && rel.includes("/")) {
+    const dentro = (c) => c.startsWith(resolve(dir) + sep);
+    let conteudo = dentro(arquivo) ? lerArquivoFd(arquivo) : null;
+    // Build com base absoluta: se a abertura falhar, tenta tambem sem o
+    // primeiro segmento. Sem existsSync: a tentativa e a propria abertura.
+    if (conteudo === null && rel.includes("/")) {
       const semBase = join(dir, rel.split("/").slice(1).join("/"));
-      if (existsSync(semBase)) arquivo = semBase;
-    }
-    // Sem TOCTOU (js/file-system-race): abre uma vez e lê do descritor.
-    let conteudo = null;
-    if (arquivo.startsWith(resolve(dir) + sep)) {
-      let fd;
-      try {
-        fd = openSync(arquivo, "r");
-        if (fstatSync(fd).isFile()) conteudo = readFileSync(fd);
-      } catch { conteudo = null; }
-      finally { if (fd !== undefined) closeSync(fd); }
+      if (dentro(semBase)) {
+        const alt = lerArquivoFd(semBase);
+        if (alt !== null) { arquivo = semBase; conteudo = alt; }
+      }
     }
     if (conteudo === null) {
       // SPA: rota sem extensão cai no entry; asset ausente é 404 real.
       if (!extname(caminho)) {
         res.writeHead(200, { "content-type": "text/html" });
-        res.end(readFileSync(join(dir, entry)));
+        res.end(lerArquivoFd(join(dir, entry)) ?? "");
       } else { res.writeHead(404).end(); }
       return;
     }
@@ -187,16 +195,19 @@ try {
       mkdirSync(BASELINES, { recursive: true });
       writeFileSync(baseline, shot);
       console.log(`baseline atualizada: tests/visual-baselines/${viewport.nome}.png (${shot.length} bytes) — revisão visual obrigatória`);
-    } else if (!existsSync(baseline)) {
-      conferir(false, `${viewport.nome}: baseline ausente (rode com --update-baselines e revise)`);
     } else {
-      const ratio = await diffPixels(page, shot, readFileSync(baseline));
+      const baselineBytes = lerArquivoFd(baseline);
+      if (baselineBytes === null) {
+        conferir(false, `${viewport.nome}: baseline ausente (rode com --update-baselines e revise)`);
+      } else {
+      const ratio = await diffPixels(page, shot, baselineBytes);
       console.log(`${viewport.nome}: screenshot diff ${(ratio * 100).toFixed(3)}% (teto ${(MAX_DIFF_RATIO * 100).toFixed(0)}%)`);
       if (ratio > MAX_DIFF_RATIO) {
         mkdirSync(join(RAIZ, "visual-actual"), { recursive: true });
         writeFileSync(join(RAIZ, "visual-actual", `${viewport.nome}.png`), shot);
       }
       conferir(ratio <= MAX_DIFF_RATIO, `${viewport.nome}: regressão visual dentro do teto`);
+      }
     }
 
     if (viewport.nome === "desktop") await exercitarEstados(page);
