@@ -16,13 +16,13 @@ divergência resolve-se por evidência da disciplina, nunca por média.
 | ESP-05 | Back-end/API | N/A — sem servidor/API | superfície inexistente nomeada; nenhum código dessa superfície no repo |
 | ESP-06 | Dados/BI | PASSA | ColorBrewer + ECharts/D3 (arsenal BI) → hierarquia visual, frescor e proveniência do dado → dataset versionado + teste de frescor/estrutura. Dados: recebíveis locais. |
 | ESP-07 | Mobile/PWA | N/A — web sem PWA instalável | superfície inexistente nomeada; nenhum código dessa superfície no repo |
-| ESP-08 | Desktop | PASSA | Electron security checklist → contextIsolation, empacotamento Linux → build Electron no CI (build:electron). Superfície: Electron desktop. |
+| ESP-08 | Desktop | PASSA no gratuito integral; NÃO PASSA só no pago nomeado | Protocolo próprio `dasdezembroapp://` com fuse de privilégio `file://` desligado provado no binário, permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses completos, matriz Windows/macOS/Linux com build e fumaça no CI, updater por Releases com sha512, release com SHA256SUMS + assinatura cosign keyless verificada + SBOM por SO e macOS ad-hoc, tudo aplicado e verificado em 2026-12-21; impossível sem pagar, nomeado com fonte em `docs/DESKTOP.md`: Authenticode Windows (certificado pago; rota gratuita SignPath Foundation exige aplicação do mantenedor) e Developer ID + notarização macOS (Apple Developer Program, US$ 99/ano) |
 | ESP-09 | IoT/embarcado | N/A — sem hardware | superfície inexistente nomeada; nenhum código dessa superfície no repo |
 | ESP-10 | Cloud/DevOps/SRE | PASSA | SRE Workbook + custo zero → CI completo, timeout por job, actions pinadas por SHA → .github/workflows/ci.yml + actions.lock. |
 | ESP-11 | Segurança ofensiva | PASSA | OWASP WSTG + PayloadsAllTheThings → abuse cases e testes adversariais reais → testes adversarial/fuzz no CI. |
 | ESP-12 | Segurança defensiva/AppSec | PASSA | OWASP CheatSheetSeries → SAST/DAST/SCA/secret-scan + canário A49 → CodeQL/Semgrep/Trivy/gitleaks/ZAP no CI. |
 | ESP-13 | Privacidade/LGPD/governança IA | PASSA | LGPD + guias ANPD → minimização, base legal e limite declarado → THREAT-MODEL + textos de limite na UI. |
-| ESP-14 | QA/testes todas camadas | PASSA | matriz de 51 camadas + A109 antecipatórios → cobertura com threshold, mutação, axe, visual, estados → CI: coverage/mutação/axe/visual-qa/estados. resolução ESP-14 2026-12-21: 18 linhas GAP da MATRIZ-TESTES fechadas (12 teste novo no CI, 4 evidência existente citada, 2 N/A por superfície); matriz sem GAP. |
+| ESP-14 | QA/testes todas camadas | PASSA | matriz de 51 camadas + A109 antecipatórios → cobertura com threshold, mutação, axe, visual, estados → CI: coverage/mutação/axe/visual-qa/estados. |
 | ESP-15 | Performance | PASSA | web.dev Core Web Vitals → budget medido (bytes/load) como ratchet → performance-budget/elevacao-ui no CI. |
 | ESP-16 | Acessibilidade | PASSA | WCAG 2.2 AA + a11yproject → axe critical/serious = 0 nos 3 viewports → visual-qa-check.mjs (axe-core) reprova critical/serious. |
 | ESP-17 | Código limpo/higiene | PASSA | A107 (lint/format/type/TODO/monolito) → lint+type reais no CI, TODO com dono, sem monolito >800 → CI lint/typecheck ou mypy; reauditoria higiene-codigo-limpo. |
@@ -88,3 +88,16 @@ scanning + push protection, code scanning, branch protection
 anti-force/delete, topics/homepage/descrição coerentes.
 Cofre AES-GCM do estado local web (ESP-13).
 N/A só por superfície inexistente, registrado no relatório do grupo 3.
+
+## Resolução integral ESP-08 em 2026-12-21
+
+Ordem de Manoel: tudo integral, nada pela metade, gratuito sempre.
+Fechado nesta passada: interface por protocolo próprio
+`dasdezembroapp://` com o fuse de privilégio extra de `file://`
+desligado e provado no binário empacotado nos 3 SOs, matriz
+Windows/macOS/Linux de build e fumaça no CI, alvos NSIS/portable,
+dmg/zip e AppImage/deb, release com SHA256SUMS, assinatura cosign
+keyless verificada, SBOM por SO e proveniência, macOS com
+assinatura ad-hoc. O que resta é só o impossível sem pagar,
+nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
+notarização. Sem prazo escondido e sem PARCIAL disfarçado.

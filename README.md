@@ -4,8 +4,8 @@
 tudo que vendeu e não recebeu até 31/12/2026.** O DAS Dezembro importa os
 recebíveis, calcula o DAS de dezembro **com e sem o acerto** e mostra
 quanto reservar para **20/01/2027** — antes de janeiro chegar.
-**100% local, gratuito, em pt-BR.** Nenhuma requisição de rede é feita
-pelo aplicativo; dado financeiro da empresa nunca sai da máquina.
+**100% local, gratuito, em pt-BR.** A única rede do app empacotado é a checagem de atualização
+nas Releases do GitHub, sem dado do usuário; dado financeiro da empresa nunca sai da máquina.
 
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/das-dezembro/
 (exemplo publicado rotulado, fica só no seu navegador)
@@ -89,7 +89,7 @@ npm run dist       # gera AppImage + .deb (Linux) em release/
 No desktop, os dados vivem num único arquivo JSON na pasta de dados do
 usuário (escrita atômica, permissão 0600), validado por schema a cada
 leitura e escrita no processo main. O renderer nunca toca o disco
-diretamente e o app não faz nenhuma requisição de rede.
+diretamente e a única rede do app empacotado é a checagem de atualização nas Releases do GitHub, sem dado do usuário.
 
 ### Desenvolvimento
 
