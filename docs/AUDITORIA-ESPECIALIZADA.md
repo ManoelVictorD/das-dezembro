@@ -93,3 +93,41 @@ completa no CI do HEAD resultante.
 |---|---|---|
 | AUD-02 Layout visual | PASSA | Sobreposicao da tabela = artefato provado (details fechado, checkVisibility=false; aberto sem colisao); .oculto corrigido para 1x1 e re-medido nas 7 larguras. |
 | AUD-09 Cético independente | PASSA | Prova por checkVisibility + elementFromPoint + details aberto/fechado, nao so retangulos. |
+
+## Re-verificação cética:    auditoria quíntupla 2026-12-22 (frente A)
+
+Motivo do registro: a linha de veredito da seção de 2026-12-22 05:30 não
+trazia número, caminho ou hash, e o detector mecânico da passada 1 da
+quíntupla leu disciplina mais evidência como falso no HEAD 06d9b8e65247.
+A correção alegada foi re-verificada do zero tentando refutar, sobre o
+HEAD remoto relido via API antes de editar (06d9b8e65247, igual ao da
+passada 1; snapshot local sincronizado com backup nomeado antes da
+edição).
+
+Tentativas de refutação e resultado:
+
+1. Outra regra .oculto ou regra posterior inflando a caixa: busca em
+   src/index.css achou uma única regra .oculto, na linha 95, com
+   position absolute, width 1px, height 1px, padding 0, margin -1px,
+   border 0, overflow hidden, clip rect(0 0 0 0), clip-path inset(50%)
+   e white-space nowrap. A regra genérica input, select, textarea com
+   padding 9px 11px e border 1px existe antes, na cascata, e perde por
+   especificidade de classe e por ordem. Refutação não prosperou.
+2. Regressão alegada inexistente ou frouxa: src/esp14-qa.test.ts linhas
+   228 a 237 traz o describe nomeado da regressão de 22/12 com 5
+   asserções sobre a regra extraída do CSS real (width 1px, height 1px,
+   padding 0, border 0, clip-path inset(50%)). Confere com a fonte.
+3. Correção já ao vivo: Pages respondeu 200, mas o CSS servido ainda é
+   assets/index-I0KeBsoa.css (5606 bytes) com a regra antiga sem
+   clip-path e sem padding 0. O conteúdo novo não está confirmado ao
+   vivo porque o Deploy Pages do HEAD segue em fila. Registrado como
+   fila, sem declarar conformidade do ao vivo.
+4. CI do HEAD 06d9b8e65247 relido via API: 8 runs, 6 completed success
+   (Trava do canário A49, ZAP DAST baseline, Secret scan TruffleHog,
+   Scorecard, fuzz, socket) e 2 queued (CI e Deploy Pages), nenhum
+   failure. Fila registrada com prova, conformidade do CI não declarada
+   enquanto a fila não zerar.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-09 Cético independente | PASSA | Refutação tentada e segunda verificação em 2026-12-22 sobre o HEAD 06d9b8e65247: regra única .oculto em src/index.css linha 95 com 1px por 1px, padding 0, border 0 e clip-path inset(50%), acima da regra input com padding 9px 11px; regressão com 5 asserções em src/esp14-qa.test.ts linhas 228 a 237; Pages ao vivo ainda no CSS antigo index-I0KeBsoa.css e CI mais Deploy Pages em fila entre 8 runs sem failure, fila registrada sem declarar conformidade. |
