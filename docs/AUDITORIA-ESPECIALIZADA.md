@@ -64,3 +64,32 @@ mantidos e re-verificados contra o estado atual.
 | AUD-07 Full-stack/contratos | PASSA | Nenhum contrato alterado nesta passada; suíte do repo verde no CI do HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Classes novas da baseline aplicadas integralmente: matriz CodeQL por linguagem, workflow ativo e padrão anti-race do arsenal. |
 | AUD-09 Cético independente | PASSA | Re-verificação independente: HEAD relido antes do push, CI no HEAD resultante e alertas não-Scorecard conferidos após a publicação. |
+
+## Auditoria especializada — 2026-12-22 05:30 (AUD-02 layout, Frente D)
+
+Achado da captura (DIV .tabela-rolagem da tabela de faixas sobre INPUT em
+todas as larguras) confirmado como artefato de geometria, com prova: a
+tabela vive dentro de um <details> fechado; o Chromium mantem caixas de
+layout dos filhos nao pintados, e o retangulo da DIV (ex.: 1440px: x199
+y942 1042x336) coincide com os inputs pintados da grade seguinte (Cliente,
+Descricao, Valor, Vencimento). checkVisibility() da DIV e dos inputs da
+tabela = false com o details fechado; com o details aberto,
+checkVisibility = true e nenhum input da grade fica sob a DIV
+(sobreGrade vazio em 390 e 1440px). Nao ha colisao visual nem de clique.
+
+Correcao aplicada na mesma passada no item real vizinho: os inputs de
+arquivo .oculto mediam 24x20px (padding/borda da regra geral de input
+inflavam a caixa de 1px) sobrepondo o canto dos botoes Importar/Exportar;
+eram invisiveis (clip rect(0)) e nao interceptavam clique
+(elementFromPoint no centro = o BUTTON), mas a caixa sr-only tem que ser
+1x1. .oculto agora zera padding/borda/margem e usa clip-path: inset(50%);
+re-medicao: file input 1x1 em 390/1440px e os pares BUTTON x INPUT
+sumiram em 320/390/430/768/1024/1280/1440px, overflowX=0 em todas.
+Regressao nomeada em src/esp14-qa.test.ts ("AUD-02 regressao 22/12:
+.oculto e caixa 1x1 de verdade"), executada verde localmente; suite
+completa no CI do HEAD resultante.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-02 Layout visual | PASSA | Sobreposicao da tabela = artefato provado (details fechado, checkVisibility=false; aberto sem colisao); .oculto corrigido para 1x1 e re-medido nas 7 larguras. |
+| AUD-09 Cético independente | PASSA | Prova por checkVisibility + elementFromPoint + details aberto/fechado, nao so retangulos. |

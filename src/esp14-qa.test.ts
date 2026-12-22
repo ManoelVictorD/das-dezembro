@@ -220,3 +220,19 @@ describe("ESP-14 i18n pt-BR", () => {
 });
 
 void [html, css, codigo, rng];
+
+// Regressao AUD-02 22/12/2026: o input de arquivo .oculto media 24x20px
+// (padding/borda da regra geral de input venciam o width/height de 1px) e
+// sua caixa sobrepunha o canto dos botoes de importar/exportar. Era invisivel
+// (clip rect(0)) e nao interceptava clique, mas a caixa tinha que ser 1x1.
+describe("AUD-02 regressao 22/12: .oculto e caixa 1x1 de verdade", () => {
+  it("sr-only sem padding/borda que infle a caixa, com clip-path", () => {
+    const cssLocal = ler("src/index.css");
+    const regra = cssLocal.match(/\.oculto\s*\{[^}]*\}/)?.[0] ?? "";
+    expect(regra).toContain("width: 1px");
+    expect(regra).toContain("height: 1px");
+    expect(regra).toContain("padding: 0");
+    expect(regra).toContain("border: 0");
+    expect(regra).toContain("clip-path: inset(50%)");
+  });
+});

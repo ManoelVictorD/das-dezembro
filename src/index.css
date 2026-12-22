@@ -92,7 +92,7 @@ progress { width: 100%; accent-color: var(--vinho); }
 }
 .rodape { margin-top: 24px; color: var(--muted); line-height: 1.55; }
 .rodape a { color: var(--vinho); font-weight: 700; }
-.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.oculto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 details { margin-top: 10px; }
 summary { cursor: pointer; font-weight: 700; color: var(--vinho); }
 @media print {
