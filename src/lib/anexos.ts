@@ -30,7 +30,7 @@ export interface Anexo {
   faixas: Faixa[];
 }
 
-export const VERSAO_TABELAS = 'LC 123/2006, Anexos I–V (redação da LC 155/2016) — conferido em 14/12/2026';
+export const VERSAO_TABELAS = 'LC 123/2006, Anexos I a V (redação da LC 155/2016), conferido em 14/12/2026';
 export const FONTE_TABELAS =
   'Lei Complementar nº 123, de 14 de dezembro de 2006, Anexos I a V, com a redação da Lei Complementar nº 155, de 27 de outubro de 2016';
 
@@ -43,7 +43,7 @@ const faixa = (tetoReais: number, aliquotaBps: number, deduzirReais: number): Fa
 export const ANEXOS: Anexo[] = [
   {
     id: 'I',
-    nome: 'Anexo I — Comércio',
+    nome: 'Anexo I, Comércio',
     faixas: [
       faixa(180_000, 400, 0),
       faixa(360_000, 730, 5_940),
@@ -55,7 +55,7 @@ export const ANEXOS: Anexo[] = [
   },
   {
     id: 'II',
-    nome: 'Anexo II — Indústria',
+    nome: 'Anexo II, Indústria',
     faixas: [
       faixa(180_000, 450, 0),
       faixa(360_000, 780, 5_940),
@@ -67,7 +67,7 @@ export const ANEXOS: Anexo[] = [
   },
   {
     id: 'III',
-    nome: 'Anexo III — Serviços',
+    nome: 'Anexo III, Serviços',
     faixas: [
       faixa(180_000, 600, 0),
       faixa(360_000, 1_120, 9_360),
@@ -79,7 +79,7 @@ export const ANEXOS: Anexo[] = [
   },
   {
     id: 'IV',
-    nome: 'Anexo IV — Serviços (CPP fora do DAS)',
+    nome: 'Anexo IV, Serviços (CPP fora do DAS)',
     faixas: [
       faixa(180_000, 450, 0),
       faixa(360_000, 900, 8_100),
@@ -91,7 +91,7 @@ export const ANEXOS: Anexo[] = [
   },
   {
     id: 'V',
-    nome: 'Anexo V — Serviços (fator R)',
+    nome: 'Anexo V, Serviços (fator R)',
     faixas: [
       faixa(180_000, 1_550, 0),
       faixa(360_000, 1_800, 4_500),

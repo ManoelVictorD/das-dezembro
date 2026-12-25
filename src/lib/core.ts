@@ -259,7 +259,7 @@ export function exportarCSV(estado: Estado): string {
 export function relatorioContador(estado: Estado): string {
   const r = calcular(estado);
   return [
-    'DAS Dezembro — simulação de reserva (regime de caixa, Simples Nacional)',
+    'DAS Dezembro, simulação de reserva (regime de caixa, Simples Nacional)',
     `Empresa: ${estado.empresa || '(não informada)'} · Anexo ${estado.anexo} · RBT12 informado: ${formatarBRL(estado.rbt12Centavos)}`,
     `Alíquota efetiva usada: ${formatarPercentual(r.aliquotaBps)} (${r.aliquotaOrigem === 'manual' ? 'informada' : 'calculada pela tabela do anexo'})`,
     '',
@@ -268,7 +268,7 @@ export function relatorioContador(estado: Estado): string {
     `Base com acerto: ${formatarBRL(r.baseComAcertoCentavos)} → DAS ${formatarBRL(r.dasComAcertoCentavos)} (vencimento 20/01/2027, sem parcelamento do acerto)`,
     `DAS extra do acerto: ${formatarBRL(r.dasExtraCentavos)} · Reserva atual: ${formatarBRL(estado.reservaAtualCentavos)} · Falta reservar: ${formatarBRL(r.faltaReservarCentavos)}`,
     '',
-    'Base legal citada: Resolução CGSN nº 196/2026 (art. 144-C) — acerto do regime de caixa na competência de dezembro/2026.',
+    'Base legal citada: Resolução CGSN nº 196/2026 (art. 144-C), acerto do regime de caixa na competência de dezembro/2026.',
     'Simulação local para reserva de caixa. Não é apuração oficial: confirme com seu contador antes de pagar.',
   ].join('\n');
 }

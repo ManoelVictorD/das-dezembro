@@ -18,9 +18,9 @@ export function estadoDemo(): Estado {
     reservaAtualCentavos: 6_000_00,
     ajustesTabela: [],
     recebiveis: [
-      { id: 'demo-1', cliente: 'Cliente Exemplo A', descricao: 'Contrato mensal — parcela de dezembro', valorCentavos: 45_000_00, vencimento: '2026-12-20', recebidoEm: null },
+      { id: 'demo-1', cliente: 'Cliente Exemplo A', descricao: 'Contrato mensal, parcela de dezembro', valorCentavos: 45_000_00, vencimento: '2026-12-20', recebidoEm: null },
       { id: 'demo-2', cliente: 'Cliente Exemplo B', descricao: 'Projeto entregue em novembro, 2ª parcela', valorCentavos: 35_000_00, vencimento: '2027-01-15', recebidoEm: null },
-      { id: 'demo-3', cliente: 'Cliente Exemplo C', descricao: 'Consultoria — parcela 3 de 6', valorCentavos: 25_000_00, vencimento: '2027-02-10', recebidoEm: null },
+      { id: 'demo-3', cliente: 'Cliente Exemplo C', descricao: 'Consultoria, parcela 3 de 6', valorCentavos: 25_000_00, vencimento: '2027-02-10', recebidoEm: null },
       { id: 'demo-4', cliente: 'Cliente Exemplo A', descricao: 'Suporte avulso vencido', valorCentavos: 15_000_00, vencimento: '2026-12-05', recebidoEm: null },
     ],
   };

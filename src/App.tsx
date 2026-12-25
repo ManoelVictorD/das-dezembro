@@ -149,7 +149,7 @@ export default function App() {
           <p>
             Sua empresa do Simples no <strong>regime de caixa</strong> paga em janeiro o imposto de
             tudo que vendeu e <strong>não recebeu até 31/12/2026</strong>. Importe os recebíveis,
-            veja o DAS de dezembro com o acerto e reserve para <strong>20/01/2027</strong> — sem
+            veja o DAS de dezembro com o acerto e reserve para <strong>20/01/2027</strong>, sem
             surpresa. 100% local: nenhum dado sai desta máquina.
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function App() {
         <strong>Por que dezembro muda:</strong> a <strong>Resolução CGSN nº 196/2026</strong> (DOU de
         24/11/2026) criou o art. 144-C: ME/EPP no regime de caixa soma à base de dezembro/2026 tudo
         que vendeu/prestou e não recebeu em 31/12/2026, inclusive parcela ainda não vencida. O DAS
-        vence em 20/01/2027, <strong>sem parcelamento do acerto</strong>. Simulador de reserva —{' '}
+        vence em 20/01/2027, <strong>sem parcelamento do acerto</strong>. Simulador de reserva, {' '}
         <strong>confirme com seu contador</strong> antes de pagar; isto não é a apuração oficial.
       </section>
 
@@ -197,7 +197,7 @@ export default function App() {
         <p className="aviso forte" role="alert">
           {resultado.passaLimiteSimples
             ? 'Atenção: RBT12 + base de dezembro com acerto passa do limite de R$ 4.800.000,00 do Simples Nacional. Fale com seu contador antes de qualquer decisão.'
-            : `Atenção de faixa: com o acerto, a projeção de RBT12 (${formatarBRL(resultado.rbt12ProjetadoCentavos)}) muda da faixa ${resultado.faixaIndice + 1} para a faixa ${resultado.faixaProjetadaIndice + 1} do Anexo ${estado.anexo} — a alíquota dos próximos meses pode subir. Confirme com seu contador.`}
+            : `Atenção de faixa: com o acerto, a projeção de RBT12 (${formatarBRL(resultado.rbt12ProjetadoCentavos)}) muda da faixa ${resultado.faixaIndice + 1} para a faixa ${resultado.faixaProjetadaIndice + 1} do Anexo ${estado.anexo}, a alíquota dos próximos meses pode subir. Confirme com seu contador.`}
         </p>
       )}
 
@@ -213,11 +213,11 @@ export default function App() {
               {tabela.map((a) => <option key={a.id} value={a.id}>{a.nome}</option>)}
             </select>
           </label>
-          <label>RBT12 (12 meses anteriores) — R$
+          <label>RBT12 (12 meses anteriores), R$
             <input inputMode="decimal" value={campos.rbt12} placeholder="900.000,00"
               onChange={(e) => campoMoeda('rbt12', e.target.value, (v) => ({ rbt12Centavos: v }))} />
           </label>
-          <label>Alíquota efetiva informada (%) — vazio usa a tabela
+          <label>Alíquota efetiva informada (%), vazio usa a tabela
             <input inputMode="decimal" value={campos.aliquota} placeholder="Ex.: 10,56"
               onChange={(e) => {
                 setCampos((c) => ({ ...c, aliquota: e.target.value }));
@@ -228,11 +228,11 @@ export default function App() {
                 }
               }} />
           </label>
-          <label>Receita de dezembro já recebida (fora da lista) — R$
+          <label>Receita de dezembro já recebida (fora da lista), R$
             <input inputMode="decimal" value={campos.outra} placeholder="50.000,00"
               onChange={(e) => campoMoeda('outra', e.target.value, (v) => ({ outraReceitaRecebidaCentavos: v }))} />
           </label>
-          <label>Já reservado para o DAS — R$
+          <label>Já reservado para o DAS, R$
             <input inputMode="decimal" value={campos.reserva} placeholder="0,00"
               onChange={(e) => campoMoeda('reserva', e.target.value, (v) => ({ reservaAtualCentavos: v }))} />
           </label>
@@ -243,7 +243,7 @@ export default function App() {
           Tabelas: {VERSAO_TABELAS}. Fonte: {FONTE_TABELAS}.
         </p>
         <details>
-          <summary>Tabela do {anexoAtual.nome} (editável — ajuste fica salvo neste aparelho)</summary>
+          <summary>Tabela do {anexoAtual.nome} (editável, ajuste fica salvo neste aparelho)</summary>
           <div className="tabela-rolagem" tabIndex={0} aria-label="Tabela do anexo (rolável)">
           <table className="tabela">
             <thead><tr><th>Faixa</th><th>RBT12 até</th><th>Alíquota nominal (%)</th><th>Parcela a deduzir (R$)</th></tr></thead>
@@ -277,7 +277,7 @@ export default function App() {
         <p className="nota">
           Exemplo inicial rotulado: R$ 50.000 recebidos + R$ 120.000 a receber = DAS de R$ 17.952
           com acerto contra R$ 5.280 sem (alíquota de 10,56% do exemplo publicado). Apague e importe
-          os seus — cliente aqui é só um rótulo local, nada sai da máquina.
+          os seus, cliente aqui é só um rótulo local, nada sai da máquina.
         </p>
         <div className="grade">
           <label>Cliente
@@ -288,7 +288,7 @@ export default function App() {
             <input value={novo.descricao} maxLength={160} placeholder="Ex.: Parcela 2 de 6"
               onChange={(e) => setNovo({ ...novo, descricao: e.target.value })} />
           </label>
-          <label>Valor — R$
+          <label>Valor, R$
             <input inputMode="decimal" value={novo.valor} placeholder="10.000,00"
               onChange={(e) => setNovo({ ...novo, valor: e.target.value })} />
           </label>
@@ -305,7 +305,7 @@ export default function App() {
 
         <h3>Importar CSV de recebíveis</h3>
         <p className="nota">
-          Cabeçalho: <code>cliente;descricao;valor;vencimento;recebido_em</code> — recebido_em vazio
+          Cabeçalho: <code>cliente;descricao;valor;vencimento;recebido_em</code>, recebido_em vazio
           significa não recebido até 31/12/2026 (entra no acerto). Datas DD/MM/AAAA ou AAAA-MM-DD.
         </p>
         <label className="oculto" htmlFor="csv-colado">CSV de recebíveis</label>
@@ -333,7 +333,7 @@ export default function App() {
             <tbody>
               {[...estado.recebiveis].sort((a, b) => a.vencimento.localeCompare(b.vencimento)).map((r) => (
                 <tr key={r.id}>
-                  <td>{r.cliente}</td><td>{r.descricao || '—'}</td><td>{formatarBRL(r.valorCentavos)}</td>
+                  <td>{r.cliente}</td><td>{r.descricao || '-'}</td><td>{formatarBRL(r.valorCentavos)}</td>
                   <td>{formatarData(r.vencimento)}</td>
                   <td>{ehAcerto(r)
                     ? <span className="selo acerto">entra no acerto</span>
@@ -364,7 +364,7 @@ export default function App() {
         <p>
           Recebendo <strong>{formatarBRL(cenario.antecipadoCentavos)}</strong> até 31/12/2026, o DAS
           continua <strong>{formatarBRL(cenario.dasCentavos)}</strong> (recebido e acerto entram na
-          mesma base) — mas o buraco de caixa cai: faltaria reservar de outras fontes{' '}
+          mesma base), mas o buraco de caixa cai: faltaria reservar de outras fontes{' '}
           <strong>{formatarBRL(cenario.faltaAposAntecipacaoCentavos)}</strong> para 20/01/2027.
         </p>
         <div className="duas-colunas">
@@ -407,7 +407,7 @@ export default function App() {
               if (arquivo) void arquivo.text().then((texto) => {
                 const parsed = importarJSON(texto);
                 if (parsed) { setEstado(parsed); sincronizarCampos(parsed); setAviso('Backup restaurado.'); }
-                else setAviso('Arquivo de backup inválido — nada foi alterado.');
+                else setAviso('Arquivo de backup inválido, nada foi alterado.');
               });
               e.target.value = '';
             }} />
@@ -420,7 +420,7 @@ export default function App() {
       <footer className="rodape">
         <p>
           DAS Dezembro é um simulador local e gratuito de reserva de caixa. Não apura o DAS oficial,
-          não transmite declaração e não substitui o contador — <strong>confirme com seu contador</strong>.
+          não transmite declaração e não substitui o contador, <strong>confirme com seu contador</strong>.
           Código aberto (MIT):{' '}
           <a href="https://github.com/ManoelVictorD/das-dezembro" target="_blank" rel="noreferrer">github.com/ManoelVictorD/das-dezembro</a>
         </p>
