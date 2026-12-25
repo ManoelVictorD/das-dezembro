@@ -1,5 +1,13 @@
 # Changelog — DAS Dezembro
 
+## Não publicado
+
+### Corrigido
+- Baselines visuais de tablet e mobile atualizadas com as capturas do
+  próprio runner do CI, após revisão visual: a retirada do travessão do
+  texto visível encurtou linhas e refluiu o layout, sem defeito de
+  interface. O teto de diferença de 6% permanece intacto.
+
 ## [1.0.0] — 2026-12-14
 
 ### Adicionado
