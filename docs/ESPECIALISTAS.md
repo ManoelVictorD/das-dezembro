@@ -104,21 +104,61 @@ notarização. Sem prazo escondido e sem PARCIAL disfarçado.
 
 ## Passada ESP-08 a ESP-14 de 2026-12-26 (baseline A179)
 
-Revisão por tipo de mudança (ESP-12, SSDF PW.7): tabela de anexo,
-alíquota ou regra do acerto pede leitura humana contra a fonte e
-teste no núcleo com valor conferido em centavos; IPC ou processo
-main pede teste de segurança do IPC; dependência pede auditoria.
-Automatizado no CI: eslint, design-lint, typecheck, cobertura
-vitest, build do Electron para três sistemas, gitleaks, Trivy,
-scorecard e ZAP na demonstração. Triagem desta passada: faltava a
-recusa explícita de erro de certificado no main, aplicada com teste
-de trava; orçamento sem consequência, corrigido; registro do
-art. 37 sem nomear recebível, cliente e JSON 0600, criado.
+Aqui quem manda é o calendário fiscal. O acerto do regime de caixa do
+Simples Nacional na competência de dezembro/2026, pelo art. 144-C da
+Resolução CGSN nº 196/2026, depende de uma fronteira de data gravada
+em src/lib/core.ts: DATA_CORTE em 2026-12-31 e VENCIMENTO_DAS em
+2027-01-20. A função ehAcerto resume a regra inteira: recebível sem
+data de recebimento, ou recebido depois do corte, entra no acerto;
+recebido até 31/12 sai do acerto e entra na base de dezembro. Errar
+essa fronteira por um dia muda o DAS extra e a reserva de janeiro,
+por isso a revisão desta passada foi montada como conferência de
+conta, item a item:
 
-Vereditos: ESP-08 PASSA, desktop Electron com recusa de erro de
-certificado TLS em electron/main.ts, sem aceitar certificate-error
-e sem ignore-certificate-errors. ESP-09 N/A, sem firmware nem
-dispositivo. ESP-10 PASSA, consequência em docs/SLO.md. ESP-11 N/A,
-aplicativo desktop local e demonstração estática, sem servidor
-próprio. ESP-12 PASSA, decisão acima. ESP-13 PASSA, registro no
-PRIVACY.md. ESP-14 PASSA, teste de transição do recebível no corte.
+1. Anexo e faixa: a faixa sai do RBT12 contra o teto de cada faixa do
+   anexo escolhido em src/lib/anexos.ts, e a alíquota efetiva combina
+   alíquota nominal em pontos-base com a parcela a deduzir, tudo em
+   centavos inteiros, sem ponto flutuante decidindo centavo.
+2. Alíquota manual e ajustes: quando a empresa informa a alíquota, ela
+   prevalece sobre a tabela e o relatório declara a origem; ajustes de
+   faixa são limitados a 30 registros e os recebíveis a 2000, com
+   valor máximo de R$ 4.800.000,00 por recebível.
+3. Reserva: a falta para reservar é o DAS com acerto menos a reserva
+   atual, nunca abaixo de zero, e a reserva por dia arredonda a falta
+   para cima pelos dias restantes até o vencimento.
+4. Exemplo conferido no teste de transição: recebível de R$ 10.000,00
+   com vencimento em 15/01/2027, empresa no anexo I, RBT12 de
+   R$ 300.000,00 e alíquota manual de 600 pontos-base. Sem recebimento,
+   o acerto soma os R$ 10.000,00 inteiros e o DAS com acerto supera o
+   DAS sem acerto. Recebido em 20/12/2026, o acerto zera, a base sem
+   acerto recebe os R$ 10.000,00 e o DAS extra fica em zero.
+
+Revisão por tipo de mudança (ESP-12, SSDF PW.7): tabela de anexo,
+faixa, alíquota ou regra do acerto pede leitura humana contra a fonte
+datada e teste no núcleo com valor conferido em centavos, como no
+exemplo acima. Mudança em IPC ou no processo main pede o teste de
+segurança do IPC, e dependência nova só entra depois de auditoria. O
+CI roda eslint, design-lint, typecheck, cobertura do vitest, build do
+Electron para três sistemas, gitleaks, Trivy, scorecard e ZAP na
+demonstração, além do mutation-check próprio em scripts.
+
+Na triagem, três lacunas foram fechadas nesta ordem. O registro do
+art. 37 no PRIVACY.md não nomeava o que o aplicativo guarda, e agora
+lista nome da empresa, anexo, receita bruta acumulada, reserva atual
+e cada recebível com cliente, descrição, valor, vencimento e data de
+recebimento, em JSON local com permissão 0600. O orçamento de erro do
+docs/SLO.md ganhou consequência declarada para o estouro. E o processo
+main do Electron não recusava erro de certificado de forma explícita:
+electron/main.ts passou a responder callback(false) no evento
+certificate-error, sem ignore-certificate-errors, com trava no teste
+de transição do recebível, que lê o main e reprova qualquer aceite.
+
+| Disciplina | Veredito | Evidência neste repositório |
+| --- | --- | --- |
+| ESP-08 | PASSA | recusa de erro de certificado TLS em electron/main.ts |
+| ESP-09 | N/A | nenhum firmware ou dispositivo, é cálculo fiscal local |
+| ESP-10 | PASSA | consequência do estouro escrita em docs/SLO.md |
+| ESP-11 | N/A | desktop local e demonstração estática, sem servidor próprio |
+| ESP-12 | PASSA | conferência de conta item a item descrita acima |
+| ESP-13 | PASSA | registro do art. 37 com recebíveis no PRIVACY.md |
+| ESP-14 | PASSA | transição do recebível no corte de 31/12/2026 testada |
