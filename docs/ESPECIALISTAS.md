@@ -101,3 +101,24 @@ keyless verificada, SBOM por SO e proveniência, macOS com
 assinatura ad-hoc. O que resta é só o impossível sem pagar,
 nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
 notarização. Sem prazo escondido e sem PARCIAL disfarçado.
+
+## Passada ESP-08 a ESP-14 de 2026-12-26 (baseline A179)
+
+Revisão por tipo de mudança (ESP-12, SSDF PW.7): tabela de anexo,
+alíquota ou regra do acerto pede leitura humana contra a fonte e
+teste no núcleo com valor conferido em centavos; IPC ou processo
+main pede teste de segurança do IPC; dependência pede auditoria.
+Automatizado no CI: eslint, design-lint, typecheck, cobertura
+vitest, build do Electron para três sistemas, gitleaks, Trivy,
+scorecard e ZAP na demonstração. Triagem desta passada: faltava a
+recusa explícita de erro de certificado no main, aplicada com teste
+de trava; orçamento sem consequência, corrigido; registro do
+art. 37 sem nomear recebível, cliente e JSON 0600, criado.
+
+Vereditos: ESP-08 PASSA, desktop Electron com recusa de erro de
+certificado TLS em electron/main.ts, sem aceitar certificate-error
+e sem ignore-certificate-errors. ESP-09 N/A, sem firmware nem
+dispositivo. ESP-10 PASSA, consequência em docs/SLO.md. ESP-11 N/A,
+aplicativo desktop local e demonstração estática, sem servidor
+próprio. ESP-12 PASSA, decisão acima. ESP-13 PASSA, registro no
+PRIVACY.md. ESP-14 PASSA, teste de transição do recebível no corte.
